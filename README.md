@@ -1,5 +1,7 @@
 # 🚀 AURA-EDGE: Kinetic Intelligence & Tactical Rocket-Drone Framework
 
+![Banner](assets/banner.png)
+
 ![System](https://img.shields.io/badge/System-Rocket--Drone%20Hybrid-black)
 ![Speed](https://img.shields.io/badge/Vmax-350%2B%20km%2Fh-red)
 ![AI](https://img.shields.io/badge/AI-On--Device%20Inference-orange)
@@ -66,6 +68,13 @@ Sistemin kalbinde, Edge-AI modellerini mühimmat kisitlarina göre optimize eden
 ```bash
 # Simülasyon bagimliliklarini yükleyin
 pip install torch numpy opencv-python
+```
+
+### Docker ile Çaliştirma (Portabilite)
+Tüm bagimliliklarla ugrasmadan simülasyonu Docker üzerinde kosmak için:
+```bash
+docker build -t aura-edge .
+docker run aura-edge
 ```
 
 ### Digital Twin Simülasyonu
