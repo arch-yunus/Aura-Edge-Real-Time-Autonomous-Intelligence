@@ -35,11 +35,34 @@ class SeekerLogic:
 
     def visual_odometry(self, frame):
         """
-        Calculates movement vectors without GPS using optical flow.
+        Calculates movement vectors without GPS using Lucas-Kanade optical flow.
         Essential for GPS-Denied environments.
         """
-        # Placeholder for Visual Odometry logic
-        return np.array([0.0, 0.0, 0.0])
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        
+        if not hasattr(self, 'prev_gray'):
+            self.prev_gray = gray
+            self.p0 = cv2.goodFeaturesToTrack(gray, mask=None, maxCorners=100, qualityLevel=0.3, minDistance=7, blockSize=7)
+            return np.array([0.0, 0.0, 0.0])
+
+        # Calculate optical flow
+        p1, st, err = cv2.calcOpticalFlowPyrLK(self.prev_gray, gray, self.p0, None)
+        
+        if p1 is not None:
+            good_new = p1[st == 1]
+            good_old = self.p0[st == 1]
+            
+            # Movement vector (Average of all featured points)
+            movement = np.mean(good_new - good_old, axis=0)
+            self.p0 = good_new.reshape(-1, 1, 2)
+        else:
+            movement = np.array([0.0, 0.0])
+            self.p0 = cv2.goodFeaturesToTrack(gray, mask=None, maxCorners=100, qualityLevel=0.3, minDistance=7, blockSize=7)
+
+        self.prev_gray = gray.copy()
+        
+        # Return as 3D vector (X, Y, Z-Estimated)
+        return np.append(movement, [0.0])
 
 if __name__ == "__main__":
     seeker = SeekerLogic()

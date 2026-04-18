@@ -31,12 +31,16 @@ class BudakEngine:
     def simulate_quantization(self):
         """
         Simulates INT8 quantization for DPU compatibility.
-        In a real scenario, this would involve Vitis-AI Quantizer.
+        Uses PyTorch's native quantization engine.
         """
-        print("[BudakEngine] Simulating INT8 quantization for DPU inference...")
-        # Placeholder for QAT logic
-        # Actual implementation would use torch.quantization.prepare_qat
-        pass
+        print("[BudakEngine] Applying static quantization (INT8) for DPU...")
+        self.model.eval()
+        self.model.qconfig = torch.quantization.get_default_qconfig('fbgemm')
+        torch.quantization.prepare(self.model, inplace=True)
+        # Calibration (Dummy)
+        self.model(torch.randn(1, 3, 640, 640))
+        torch.quantization.convert(self.model, inplace=True)
+        print("[BudakEngine] Quantization complete. Ready for DPU compilation.")
 
     def export_for_dpu(self, export_path="model_optimized.onnx"):
         """
@@ -48,11 +52,12 @@ class BudakEngine:
         print("[BudakEngine] Export successful.")
 
 if __name__ == "__main__":
-    # Test case: Simple CNN
+    # Test case: Simple CNN with proper flattening
     test_model = nn.Sequential(
         nn.Conv2d(3, 16, kernel_size=3),
         nn.ReLU(),
-        nn.Linear(16, 10) # Dummy linear layer
+        nn.Flatten(),
+        nn.Linear(16 * 638 * 638, 10) 
     )
     
     engine = BudakEngine(test_model)
