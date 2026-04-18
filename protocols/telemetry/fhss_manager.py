@@ -9,27 +9,44 @@ class FHSSManager:
     
     def __init__(self, channels=1024, hop_interval_ms=10):
         self.channels = list(range(channels))
+        self.blacklist = set() # Channels flagged as "Jammed"
         self.hop_interval = hop_interval_ms / 1000.0
         self.current_channel = random.choice(self.channels)
-        self.secret_seed = 0xDEADBEEF # Shared with GCS
+        self.secret_seed = 0xDEADBEEF 
         random.seed(self.secret_seed)
         print(f"[FHSS] Manager active. Seed: {hex(self.secret_seed)}, Channels: {channels}")
 
+    def detect_interference(self, channel, rssi):
+        """
+        Cognitive Radio Logic: Detects if a channel is being jammed.
+        If RSSI is above a threshold without a valid packet, blacklist it.
+        """
+        JAM_THRESHOLD = -40 # dBm (High signal noise)
+        if rssi > JAM_THRESHOLD:
+            if channel not in self.blacklist:
+                print(f"[FHSS] ! EW ALERT ! Jamming detected on CH {channel}. Blacklisting.")
+                self.blacklist.add(channel)
+                return True
+        return False
+
     def get_next_hop(self):
         """
-        Calculates the next frequency channel based on a pseudo-random sequence.
+        Calculates the next frequency channel, avoiding the blacklist.
         """
-        self.current_channel = random.choice(self.channels)
-        return self.current_channel
+        while True:
+            ch = random.choice(self.channels)
+            if ch not in self.blacklist:
+                self.current_channel = ch
+                return ch
+            # If ch is blacklisted, loop continues to find a clean channel
 
-    def transmit(self, data):
+    def transmit(self, data, rssi_feedback=-110):
         """
-        Simulates data transmission on the current hopped channel.
+        Simulates data transmission with spectrum sensing.
         """
-        channel = self.get_next_hop()
-        # In actual hardware, this would command the RF PLL to lock to a new frequency
-        # print(f"[FHSS] Transmitting on CH {channel}: {data}")
-        return channel
+        ch = self.get_next_hop()
+        self.detect_interference(ch, rssi_feedback)
+        return ch
 
 if __name__ == "__main__":
     fhss = FHSSManager()

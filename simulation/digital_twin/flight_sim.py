@@ -28,19 +28,26 @@ class AuraEdgeSim:
         start_time = time.time()
         
         while time.time() - start_time < duration_sec:
-            # 1. Capture Virtual Frame (Dummy)
+            elapsed = time.time() - start_time
+            
+            # 1. Capture Virtual Frame
             import numpy as np
             frame = np.zeros((640, 640, 3), dtype=np.uint8)
             
             # 2. Process Seeker Logic
             feedback = self.seeker.process_frame(frame)
             
-            # 3. Secure Transmit Telemetry
-            ch = self.telemetry.transmit(f"ST:{feedback['locked']}")
+            # 3. Simulate EW Jamming Case (Between 2s and 4s)
+            sim_rssi = -110
+            if 2.0 < elapsed < 4.0:
+                sim_rssi = -30 # Higher than -40 threshold
             
-            print(f"[SIM] T+{time.time()-start_time:.2f}s | Lock: {feedback['locked']} | FHSS-CH: {ch} | Ex: {feedback['error_x']:.2f}")
+            # 4. Transmit with EH Resilience
+            ch = self.telemetry.transmit(f"ST:{feedback['locked']}", rssi_feedback=sim_rssi)
             
-            time.sleep(1.0) # Simulating loop delay
+            print(f"[SIM] T+{elapsed:.2f}s | Lock: {feedback['locked']} | FHSS-CH: {ch} | RSSI: {sim_rssi} dBm")
+            
+            time.sleep(0.5) 
 
         print("[SIM] Mission simulation complete. All systems nominal.")
 

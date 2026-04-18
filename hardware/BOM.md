@@ -22,6 +22,7 @@ This document lists the core hardware components required to build an Aura-Edge 
 ## 3. Communication & RF
 | Component | Specification | Purpose |
 | :--- | :--- | :--- |
+| **SDR Frontend** | AD9361 (Wideband Transceiver) | Cognitive radio and spectrum sensing (EH Resilience) |
 | **Radio Modem** | 7 GHz FHSS Transceiver (Custom IP) | Jamming-resistant telemetry link |
 | **Antenna** | 5.8 GHz Rhombic (High Gain) | Long-range video transmission |
 
