@@ -2,14 +2,14 @@
 
 ![Banner](assets/banner.png)
 
-![System](https://img.shields.io/badge/System-Rocket--Drone%20Hybrid-black)
+![System](https://img.shields.io/badge/Architecture-Vertical%20Jet--VTOL-black)
 ![Speed](https://img.shields.io/badge/Vmax-350%2B%20km%2Fh-red)
 ![AI](https://img.shields.io/badge/AI-On--Device%20Inference-orange)
 ![Security](https://img.shields.io/badge/Security-Hardware--Level%20AES--256-blue)
 
 > **"Faciendo nomen ponis."** (Yaparsan adini koyarsin.)
 > 
-> Aura-Edge; yüksek hizli, dikey kalkisli (VTOL) ve tam otonom mühimmat platformlari için gelistirilmis **Heterojen Islem Mimarisi** tabanli bir isletim ve kontrol ekosistemidir. Klasik FPV anlayisini yikan, donanim hizlandirmali bir "makine zekasi" projesidir.
+> Aura-Edge; yüksek hizli, dikey gövdeli (Vertical Airframe), jet destekli VTOL ve tam otonom mühimmat platformlari için gelistirilmis **Heterojen Islem Mimarisi** tabanli bir isletim ve kontrol ekosistemidir. Geleneksel drone tasarimlarini bir kenara birakan, dikey silindirik gövdeye sahip bir "makine zekasi" projesidir.
 
 ---
 

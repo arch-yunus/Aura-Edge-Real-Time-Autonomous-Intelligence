@@ -12,6 +12,8 @@ This document lists the core hardware components required to build an Aura-Edge 
 ## 2. Flight / Kinetic Hardware
 | Component | Specification | Purpose |
 | :--- | :--- | :--- |
+| **Fuselage** | Cylindrical Carbon-Fiber Composite | Vertical airframe optimized for high-speed intercept |
+| **Propulsion** | Micro-Turbojet + 4x Brushless Motors | Hybrid jet-VTOL system for rapid ascent and speed |
 | **IMU** | Bosch BMI088 (High-G) | 6-axis inertial measurement for high-speed flight |
 | **Barometer** | BMP388 | High-precision altitude measurement |
 | **ESC** | 65A BLHeli_32 (High Voltage) | Control for hybrid propulsion motors |
