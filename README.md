@@ -98,3 +98,7 @@ python ai_guidance/optimizer/budak_engine.py
 Aura-Edge, "müstesna sonuçlar için müstesna kosullar altinda" çalisan bagimsiz bir mühendislik girisimidir. Detaylar için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasini inceleyin.
 
 **"Er odur ki Dünya'da koya bir eser; esersiz kişinin yerinde yeller eser."** 🛰️
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
